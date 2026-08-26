@@ -106,7 +106,7 @@
 | `src/components/SiteLogo.tsx` | `SiteLogo()` | Site logo in nav and auth (`public/logo.png`) |
 | `src/components/SiteFooter.tsx` | `SiteFooter()` | Site-wide footer with parent genre and legal page links |
 | `src/components/LegalNoticeLinks.tsx` | `LegalNoticeLinks()` | Datenschutz and terms links at signup and submit |
-| `src/components/LegalPageShell.tsx` | `LegalPageShell()` | Shared layout for legal pages |
+| `src/components/LegalPageShell.tsx` | `LegalPageShell()` | Shared layout for legal pages (nav without search/filters) |
 | `src/components/LegalSection.tsx` | `LegalSection()` | Section heading block on legal pages |
 | `src/components/FaqItem.tsx` | `FaqItem()` | Single FAQ question-and-answer block |
 | `src/app/faq/page.tsx` | `FaqPage()` | Frequently asked questions page |
@@ -122,10 +122,9 @@
 | `src/lib/site-branding.ts` | `SITE_NAME` | Public site name (Berlin Bandhub) |
 | `src/lib/site-branding.ts` | `SITE_LOGO_ALT` | Alt text for site logo |
 | `src/components/AuthPageBrand.tsx` | `AuthPageBrand()` | Logo and heading on login page |
-| `src/components/AppNav.tsx` | `AppNav()` | Browse / Submit navigation tabs |
+| `src/components/AppNav.tsx` | `AppNav()` | Top nav tabs; sticky search/filters by default (opt-out for legal/login) |
 | `src/hooks/use-listing-filters.ts` | `useListingFilters()` | Syncs browse filters with URL search params |
 | `src/components/BrowseNavControls.tsx` | `BrowseNavControls()` | Nav search bar and filters dropdown |
-| `src/components/AppNav.tsx` | `AppNav()` | Top nav tabs; optional sticky bar and children |
 | `src/components/SubmitListingForm.tsx` | `SubmitListingForm()` | Client form for posting community listings |
 | `src/components/SubmitListingForm.tsx` | `SubmitAuthLinks()` | Sign-in and register links back to /submit |
 | `src/components/ListingCard.tsx` | `ListingCard()` | Renders listing card with preview, Details modal, and outbound link |
@@ -211,5 +210,6 @@
 | File | Description |
 |------|-------------|
 | `.github/workflows/scrape.yml` | Daily cron (06:00 UTC) + manual; GitHub boards only (not Backstage — Cloudflare) |
+| `docs/AUTH_AND_MESSAGING.md` | Auth (Email/Google), Resend Auth SMTP for signup confirm, listing messages |
 | `docs/GOOGLE_SEARCH_CONSOLE.md` | GSC verification, sitemap submit, indexing |
 | `docs/BACKSTAGE_LOCAL_SCRAPE.md` | Local Backstage screen-unlock watcher setup for macOS |

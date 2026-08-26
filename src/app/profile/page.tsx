@@ -96,7 +96,7 @@ export default async function ProfilePage({ searchParams }: ProfilePageProps) {
 
   return (
     <div className="min-h-full bg-zinc-50">
-      <AppNav active="browse" sticky />
+      <AppNav active="browse" />
 
       <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
         <div className="mb-6">

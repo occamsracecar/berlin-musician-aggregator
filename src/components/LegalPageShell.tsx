@@ -12,7 +12,7 @@ type LegalPageShellProps = {
 export function LegalPageShell({ title, children }: LegalPageShellProps) {
   return (
     <div className="min-h-full bg-zinc-50">
-      <AppNav active="browse" />
+      <AppNav active="browse" showBrowseControls={false} />
 
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <article className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-10">

@@ -90,8 +90,7 @@ export function FirstListingProfileDialog({
         </h2>
         <p className="mt-2 text-sm leading-6 text-zinc-600">
           Foto, Anzeigename und Musik-Links erscheinen auf deinem Inserat.
-          Du kannst das jetzt einrichten oder später nachholen — nur beim
-          ersten Inserat.
+          Du kannst das jetzt einrichten oder später nachholen.
         </p>
 
         <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">

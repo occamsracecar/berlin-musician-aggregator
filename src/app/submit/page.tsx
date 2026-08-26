@@ -31,7 +31,7 @@ export default async function SubmitPage() {
 
   return (
     <div className="min-h-full bg-zinc-50">
-      <AppNav active="submit" sticky />
+      <AppNav active="submit" />
 
       <header className="border-b border-zinc-200 bg-white">
         <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">

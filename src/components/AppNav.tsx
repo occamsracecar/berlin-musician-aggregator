@@ -1,18 +1,25 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Suspense } from "react";
+import { BrowseNavControls } from "@/components/BrowseNavControls";
 import { NavAuth } from "@/components/NavAuth";
 import { SiteLogo } from "@/components/SiteLogo";
 
 type AppNavProps = {
   active: "browse" | "submit";
+  /** When false, hides search/filters (legal, login). Default true. */
+  showBrowseControls?: boolean;
+  /** Sticky nav; defaults to true when browse controls are shown. */
   sticky?: boolean;
-  children?: ReactNode;
 };
 
 /**
- * Top navigation tabs; optional sticky bar with browse search and filters.
+ * Top navigation with optional sticky search bar and listing filters.
  */
-export function AppNav({ active, sticky = false, children }: AppNavProps) {
+export function AppNav({
+  active,
+  showBrowseControls = true,
+  sticky = showBrowseControls,
+}: AppNavProps) {
   const tabClassName = (isActive: boolean) =>
     [
       "rounded-lg px-3 py-2.5 text-center text-sm font-medium transition sm:px-4",
@@ -35,22 +42,31 @@ export function AppNav({ active, sticky = false, children }: AppNavProps) {
           <SiteLogo size="nav" />
           <div className="flex min-w-0 flex-1 items-center gap-2">
             <div className="flex min-w-0 flex-1 gap-2">
-            <Link href="/" className={tabClassName(active === "browse")}>
-              <span className="sm:hidden">Entdecken</span>
-              <span className="hidden sm:inline">Inserate durchsuchen</span>
-            </Link>
-            <Link href="/submit" className={tabClassName(active === "submit")}>
-              <span className="sm:hidden">Aufgeben</span>
-              <span className="hidden sm:inline">Inserat aufgeben</span>
-            </Link>
+              <Link href="/" className={tabClassName(active === "browse")}>
+                <span className="sm:hidden">Entdecken</span>
+                <span className="hidden sm:inline">Inserate durchsuchen</span>
+              </Link>
+              <Link href="/submit" className={tabClassName(active === "submit")}>
+                <span className="sm:hidden">Aufgeben</span>
+                <span className="hidden sm:inline">Inserat aufgeben</span>
+              </Link>
             </div>
             <NavAuth />
           </div>
         </div>
 
-        {children ? (
+        {showBrowseControls ? (
           <div className="relative z-40 w-full min-w-0 overflow-visible">
-            {children}
+            <Suspense
+              fallback={
+                <div className="flex w-full flex-col gap-2">
+                  <div className="h-10 w-full animate-pulse rounded-lg bg-zinc-100" />
+                  <div className="h-10 w-full animate-pulse rounded-lg bg-zinc-100 sm:hidden" />
+                </div>
+              }
+            >
+              <BrowseNavControls />
+            </Suspense>
           </div>
         ) : null}
       </div>

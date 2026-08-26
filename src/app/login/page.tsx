@@ -29,7 +29,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
 
   return (
     <div className="min-h-full bg-zinc-50">
-      <AppNav active="browse" />
+      <AppNav active="browse" showBrowseControls={false} />
 
       <main className="mx-auto max-w-md px-4 py-10 sm:px-6">
         <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">

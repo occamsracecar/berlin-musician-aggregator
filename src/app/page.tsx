@@ -1,6 +1,4 @@
-import { Suspense } from "react";
 import { AppNav } from "@/components/AppNav";
-import { BrowseNavControls } from "@/components/BrowseNavControls";
 import { ListingCard } from "@/components/ListingCard";
 import { ListingDeepLink } from "@/components/ListingDeepLink";
 import { ListingPagination } from "@/components/ListingPagination";
@@ -163,18 +161,7 @@ export default async function Home({
 
   return (
     <div className="min-h-full bg-zinc-50">
-      <AppNav active="browse" sticky>
-        <Suspense
-          fallback={
-            <div className="flex w-full flex-col gap-2">
-              <div className="h-10 w-full animate-pulse rounded-lg bg-zinc-100" />
-              <div className="h-10 w-full animate-pulse rounded-lg bg-zinc-100 sm:hidden" />
-            </div>
-          }
-        >
-          <BrowseNavControls />
-        </Suspense>
-      </AppNav>
+      <AppNav active="browse" />
 
       <header className="border-b border-zinc-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
